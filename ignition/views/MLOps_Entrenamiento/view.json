@@ -5,6 +5,7 @@
     "mlflowUrl": "http://localhost:5000",
     "role": "ML_Engineer",
     "recipe": "CAST_100",
+    "selectedTab": 0,
     "frameLabel": "OK",
     "uploadLabel": "OK",
     "lastMsg": "",
@@ -806,279 +807,1133 @@
       },
       {
         "meta": {
-          "name": "Tabs"
+          "name": "Tab_Bar"
         },
-        "type": "ia.container.tab",
+        "type": "ia.container.flex",
         "position": {
-          "basis": "800px",
-          "grow": 1
+          "basis": "42px",
+          "shrink": 0
         },
         "props": {
-          "tabs": [
-            "📈 Entrenamiento y versiones",
-            "🖼️ Dataset y etiquetado",
-            "🧪 MLflow"
-          ],
-          "currentTabIndex": 0,
-          "menuStyle": {
-            "backgroundColor": "#0F172A",
-            "color": "#E2E8F0"
-          },
-          "tabStyle": {
-            "active": {
-              "color": "#C4B5FD",
-              "fontWeight": "700"
+          "direction": "row",
+          "style": {
+            "gap": "10px",
+            "alignItems": "center"
+          }
+        },
+        "children": [
+          {
+            "meta": {
+              "name": "TabBtn_Train"
             },
-            "inactive": {
-              "color": "#94A3B8"
+            "type": "ia.input.button",
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "props": {
+              "text": "📈 Entrenamiento y versiones",
+              "style": {
+                "borderRadius": "8px",
+                "fontWeight": "700",
+                "fontSize": "13px",
+                "cursor": "pointer",
+                "border": "1px solid #334155"
+              }
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 0, '#4338CA', '#1E293B')"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 0, '#FFFFFF', '#94A3B8')"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.selectedTab = 0"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meta": {
+              "name": "TabBtn_Dataset"
+            },
+            "type": "ia.input.button",
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "props": {
+              "text": "🖼️ Dataset y etiquetado",
+              "style": {
+                "borderRadius": "8px",
+                "fontWeight": "700",
+                "fontSize": "13px",
+                "cursor": "pointer",
+                "border": "1px solid #334155"
+              }
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 1, '#4338CA', '#1E293B')"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 1, '#FFFFFF', '#94A3B8')"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.selectedTab = 1"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "meta": {
+              "name": "TabBtn_MLflow"
+            },
+            "type": "ia.input.button",
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "props": {
+              "text": "🧪 MLflow UI",
+              "style": {
+                "borderRadius": "8px",
+                "fontWeight": "700",
+                "fontSize": "13px",
+                "cursor": "pointer",
+                "border": "1px solid #334155"
+              }
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 2, '#4338CA', '#1E293B')"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({{view.custom.selectedTab}} == 2, '#FFFFFF', '#94A3B8')"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.view.custom.selectedTab = 2"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "name": "Tab_Entrenamiento"
+        },
+        "type": "ia.container.flex",
+        "position": {
+          "basis": "750px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "gap": "8px",
+            "padding": "4px",
+            "overflow": "auto"
+          }
+        },
+        "propConfig": {
+          "props.style.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({view.custom.selectedTab} == 0, 'flex', 'none')"
+              }
             }
           }
         },
         "children": [
           {
             "meta": {
-              "name": "Tab_Entrenamiento"
+              "name": "Charts"
             },
             "type": "ia.container.flex",
             "position": {
-              "tabIndex": 0
+              "basis": "250px",
+              "shrink": 0
             },
             "props": {
-              "direction": "column",
+              "direction": "row",
               "style": {
-                "gap": "8px",
-                "padding": "8px",
-                "overflow": "auto"
+                "gap": "8px"
               }
             },
             "children": [
               {
                 "meta": {
-                  "name": "Charts"
+                  "name": "Chart_F1"
                 },
-                "type": "ia.container.flex",
+                "type": "ia.display.image",
                 "position": {
-                  "basis": "250px",
-                  "shrink": 0
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
                 },
                 "props": {
-                  "direction": "row",
-                  "style": {
-                    "gap": "8px"
-                  }
-                },
-                "children": [
-                  {
-                    "meta": {
-                      "name": "Chart_F1"
-                    },
-                    "type": "ia.display.image",
-                    "position": {
-                      "basis": "auto",
-                      "grow": 1,
-                      "shrink": 1
-                    },
-                    "props": {
-                      "fit": {
-                        "mode": "contain"
-                      },
-                      "style": {
-                        "minHeight": "240px",
-                        "backgroundColor": "#0F172A",
-                        "borderRadius": "8px"
-                      }
-                    },
-                    "propConfig": {
-                      "props.source": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "concat({view.custom.apiBrowser}, '/api/mlops/chart/f1.svg?recipe=', {view.custom.recipe}, '&t=', toMillis(now(5000)))"
-                          }
-                        }
-                      }
-                    }
+                  "fit": {
+                    "mode": "contain"
                   },
-                  {
-                    "meta": {
-                      "name": "Chart_PSI"
-                    },
-                    "type": "ia.display.image",
-                    "position": {
-                      "basis": "auto",
-                      "grow": 1,
-                      "shrink": 1
-                    },
-                    "props": {
-                      "fit": {
-                        "mode": "contain"
-                      },
-                      "style": {
-                        "minHeight": "240px",
-                        "backgroundColor": "#0F172A",
-                        "borderRadius": "8px"
-                      }
-                    },
-                    "propConfig": {
-                      "props.source": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "concat({view.custom.apiBrowser}, '/api/mlops/chart/psi.svg?recipe=', {view.custom.recipe}, '&t=', toMillis(now(2000)))"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "meta": {
-                  "name": "Actions"
-                },
-                "type": "ia.container.flex",
-                "position": {
-                  "basis": "58px",
-                  "grow": 0,
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "row",
                   "style": {
+                    "minHeight": "240px",
                     "backgroundColor": "#0F172A",
-                    "border": "1px solid #1E293B",
-                    "borderLeft": "4px solid #6366F1",
-                    "borderRadius": "8px",
-                    "padding": "8px 10px",
-                    "gap": "6px",
-                    "alignItems": "center",
-                    "flexWrap": "wrap"
+                    "borderRadius": "8px"
                   }
                 },
-                "children": [
-                  {
-                    "meta": {
-                      "name": "Btn_Retrain"
-                    },
-                    "type": "ia.input.button",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "🔁 Reentrenar receta activa (nuevo modelo → SHADOW)",
-                      "style": {
-                        "backgroundColor": "#4338CA",
-                        "borderRadius": "6px",
-                        "fontWeight": "700",
-                        "fontSize": "12px"
-                      }
-                    },
-                    "events": {
-                      "component": {
-                        "onActionPerformed": {
-                          "type": "script",
-                          "scope": "G",
-                          "config": {
-                            "script": "\tsystem.tag.writeBlocking(['[default]BrewSCADA/UDT_VisionCamera/Retrain_Cmd'], [True])\n\tself.view.custom.lastMsg = 'Retrain_Cmd enviado al Soft-PLC'"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Btn_Retrain_All"
-                    },
-                    "type": "ia.input.button",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "🔁 Reentrenar TODAS las recetas",
-                      "style": {
-                        "backgroundColor": "#312E81",
-                        "borderRadius": "6px",
-                        "fontWeight": "700",
-                        "fontSize": "12px"
-                      }
-                    },
-                    "events": {
-                      "component": {
-                        "onActionPerformed": {
-                          "type": "script",
-                          "scope": "G",
-                          "config": {
-                            "script": "\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {'product_recipe': 'ALL', 'reason': 'Ignition Perspective'}\n\tpayload['user_name'] = user\n\tpayload['user_role'] = self.view.custom.role\n\ttry:\n\t\tresp = system.net.httpClient(timeout=15000).post(self.view.custom.apiGw + \"/api/mlops/retrain\", data=payload)\n\t\tbody = resp.json if resp.good else {}\n\t\tself.view.custom.lastMsg = (\"OK: \" if resp.good else \"Error %s: \" % resp.statusCode) + (str(body) if resp.good else resp.text)[:240]\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = \"Sin conexión con la API: %s\" % e"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Btn_Promote"
-                    },
-                    "type": "ia.input.button",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "🚀 Promover SHADOW → PRODUCCIÓN",
-                      "style": {
-                        "backgroundColor": "#B45309",
-                        "borderRadius": "6px",
-                        "fontWeight": "700",
-                        "fontSize": "12px"
-                      }
-                    },
-                    "events": {
-                      "component": {
-                        "onActionPerformed": {
-                          "type": "script",
-                          "scope": "G",
-                          "config": {
-                            "script": "\tsystem.tag.writeBlocking(['[default]BrewSCADA/UDT_VisionCamera/Promote_Shadow_Cmd'], [True])\n\tself.view.custom.lastMsg = 'Promote_Shadow_Cmd enviado al Soft-PLC'"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Job_Msg"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "320px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "",
-                      "style": {
-                        "color": "#A5B4FC",
-                        "fontSize": "12px",
-                        "whiteSpace": "normal"
-                      }
-                    },
-                    "propConfig": {
-                      "props.text": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "{view.custom.MLOps_Job_Message}"
-                          }
-                        }
+                "propConfig": {
+                  "props.source": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat({view.custom.apiBrowser}, '/api/mlops/chart/f1.svg?recipe=', {view.custom.recipe}, '&t=', toMillis(now(5000)))"
                       }
                     }
                   }
-                ]
+                }
               },
               {
                 "meta": {
-                  "name": "Tbl_Runs"
+                  "name": "Chart_PSI"
+                },
+                "type": "ia.display.image",
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "props": {
+                  "fit": {
+                    "mode": "contain"
+                  },
+                  "style": {
+                    "minHeight": "240px",
+                    "backgroundColor": "#0F172A",
+                    "borderRadius": "8px"
+                  }
+                },
+                "propConfig": {
+                  "props.source": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat({view.custom.apiBrowser}, '/api/mlops/chart/psi.svg?recipe=', {view.custom.recipe}, '&t=', toMillis(now(2000)))"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "meta": {
+              "name": "Actions"
+            },
+            "type": "ia.container.flex",
+            "position": {
+              "basis": "58px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "border": "1px solid #1E293B",
+                "borderLeft": "4px solid #6366F1",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+                "gap": "6px",
+                "alignItems": "center",
+                "flexWrap": "wrap"
+              }
+            },
+            "children": [
+              {
+                "meta": {
+                  "name": "Btn_Retrain"
+                },
+                "type": "ia.input.button",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "🔁 Reentrenar receta activa (nuevo modelo → SHADOW)",
+                  "style": {
+                    "backgroundColor": "#4338CA",
+                    "borderRadius": "6px",
+                    "fontWeight": "700",
+                    "fontSize": "12px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(['[default]BrewSCADA/UDT_VisionCamera/Retrain_Cmd'], [True])\n\tself.view.custom.lastMsg = 'Retrain_Cmd enviado al Soft-PLC'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Btn_Retrain_All"
+                },
+                "type": "ia.input.button",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "🔁 Reentrenar TODAS las recetas",
+                  "style": {
+                    "backgroundColor": "#312E81",
+                    "borderRadius": "6px",
+                    "fontWeight": "700",
+                    "fontSize": "12px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {'product_recipe': 'ALL', 'reason': 'Ignition Perspective'}\n\tpayload['user_name'] = user\n\tpayload['user_role'] = self.view.custom.role\n\ttry:\n\t\tresp = system.net.httpClient(timeout=15000).post(self.view.custom.apiGw + \"/api/mlops/retrain\", data=payload)\n\t\tbody = resp.json if resp.good else {}\n\t\tself.view.custom.lastMsg = (\"OK: \" if resp.good else \"Error %s: \" % resp.statusCode) + (str(body) if resp.good else resp.text)[:240]\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = \"Sin conexión con la API: %s\" % e"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Btn_Promote"
+                },
+                "type": "ia.input.button",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "🚀 Promover SHADOW → PRODUCCIÓN",
+                  "style": {
+                    "backgroundColor": "#B45309",
+                    "borderRadius": "6px",
+                    "fontWeight": "700",
+                    "fontSize": "12px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tsystem.tag.writeBlocking(['[default]BrewSCADA/UDT_VisionCamera/Promote_Shadow_Cmd'], [True])\n\tself.view.custom.lastMsg = 'Promote_Shadow_Cmd enviado al Soft-PLC'"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Job_Msg"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "320px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#A5B4FC",
+                    "fontSize": "12px",
+                    "whiteSpace": "normal"
+                  }
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.custom.MLOps_Job_Message}"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "meta": {
+              "name": "Tbl_Runs"
+            },
+            "type": "ia.display.table",
+            "position": {
+              "basis": "260px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "columns": [
+                {
+                  "field": "version",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 60,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Versión",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "role",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 95,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Rol",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "algorithm",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 120,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Algoritmo",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "f1",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 60,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "F1",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "number": "value",
+                  "numberFormat": "0.000"
+                },
+                {
+                  "field": "defect_recall",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 90,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Recall defectos",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "number": "value",
+                  "numberFormat": "0.000"
+                },
+                {
+                  "field": "false_reject",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 85,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Falso rechazo",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "number": "value",
+                  "numberFormat": "0.000"
+                },
+                {
+                  "field": "train",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 55,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Train",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "test",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 50,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Test",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "new_images",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 55,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Nuevas",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "data_version",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 100,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Dataset",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "dvc_md5",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 90,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "DVC md5",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "mlflow_run",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 80,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Run MLflow",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "reason",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 140,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Motivo",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                {
+                  "field": "created_at",
+                  "visible": true,
+                  "editable": false,
+                  "render": "auto",
+                  "justify": "auto",
+                  "align": "center",
+                  "resizable": true,
+                  "sortable": true,
+                  "width": 150,
+                  "strictWidth": false,
+                  "header": {
+                    "title": "Fecha (UTC)",
+                    "justify": "left",
+                    "align": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                }
+              ],
+              "pager": {
+                "bottom": false,
+                "top": false
+              },
+              "rows": {
+                "striped": {
+                  "enabled": true,
+                  "color": "#0B1220"
+                }
+              },
+              "style": {
+                "backgroundColor": "#0F172A",
+                "color": "#E2E8F0",
+                "fontSize": "11px"
+              },
+              "headerStyle": {
+                "backgroundColor": "#111827",
+                "color": "#93C5FD",
+                "fontSize": "11px"
+              }
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "now(5000)"
+                  },
+                  "transforms": [
+                    {
+                      "type": "script",
+                      "code": "\turl = self.view.custom.apiGw + \"/api/mlops/runs?recipe=\" + self.view.custom.recipe\n\ttry:\n\t\treturn system.util.jsonDecode(system.net.httpGet(url, 3000, 5000))\n\texcept Exception, e:\n\t\treturn []"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "name": "Tab_Dataset"
+        },
+        "type": "ia.container.flex",
+        "position": {
+          "basis": "750px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "gap": "8px",
+            "padding": "4px",
+            "overflow": "auto"
+          }
+        },
+        "propConfig": {
+          "props.style.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({view.custom.selectedTab} == 1, 'flex', 'none')"
+              }
+            }
+          }
+        },
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Frame"
+            },
+            "type": "ia.container.flex",
+            "position": {
+              "basis": "320px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "border": "1px solid #1E293B",
+                "borderLeft": "4px solid #A78BFA",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+                "gap": "6px"
+              }
+            },
+            "children": [
+              {
+                "meta": {
+                  "name": "LF_Title"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "1 · Etiquetar la última pieza inspeccionada (HITL)",
+                  "style": {
+                    "color": "#C4B5FD",
+                    "fontSize": "12px",
+                    "fontWeight": "800"
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "LF_Image"
+                },
+                "type": "ia.display.image",
+                "position": {
+                  "basis": "256px",
+                  "shrink": 0
+                },
+                "props": {
+                  "fit": {
+                    "mode": "contain"
+                  },
+                  "style": {
+                    "backgroundColor": "#000",
+                    "borderRadius": "6px"
+                  }
+                },
+                "propConfig": {
+                  "props.source": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.custom.Last_Raw_URL}"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "LF_Info"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#94A3B8",
+                    "fontSize": "11px"
+                  }
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat({view.custom.Last_Serial}, ' · edge: ', {view.custom.Last_Defect_Class}, ' (', numberFormat({view.custom.Last_Confidence} * 100, '0'), '%)')"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "LF_Label"
+                },
+                "type": "ia.input.dropdown",
+                "position": {
+                  "basis": "34px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Etiqueta real"
+                  }
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.custom.classes}"
+                      }
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.frameLabel",
+                        "bidirectional": true
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Btn_Label_Frame"
+                },
+                "type": "ia.input.button",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "➕ Agregar frame al dataset",
+                  "style": {
+                    "backgroundColor": "#4338CA",
+                    "borderRadius": "6px",
+                    "fontWeight": "700",
+                    "fontSize": "12px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {'serial_number': self.view.custom.Last_Serial, 'label': self.view.custom.frameLabel}\n\tpayload['user_name'] = user\n\tpayload['user_role'] = self.view.custom.role\n\ttry:\n\t\tresp = system.net.httpClient(timeout=15000).post(self.view.custom.apiGw + \"/api/mlops/label-frame\", data=payload)\n\t\tbody = resp.json if resp.good else {}\n\t\tself.view.custom.lastMsg = (\"OK: \" if resp.good else \"Error %s: \" % resp.statusCode) + (str(body) if resp.good else resp.text)[:240]\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = \"Sin conexión con la API: %s\" % e"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "meta": {
+              "name": "Upload"
+            },
+            "type": "ia.container.flex",
+            "position": {
+              "basis": "320px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "border": "1px solid #1E293B",
+                "borderLeft": "4px solid #A78BFA",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+                "gap": "6px"
+              }
+            },
+            "children": [
+              {
+                "meta": {
+                  "name": "UP_Title"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "2 · Subir imágenes nuevas con su etiqueta",
+                  "style": {
+                    "color": "#C4B5FD",
+                    "fontSize": "12px",
+                    "fontWeight": "800"
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "UP_Label"
+                },
+                "type": "ia.input.dropdown",
+                "position": {
+                  "basis": "34px",
+                  "shrink": 0
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Etiqueta de las imágenes"
+                  }
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.custom.classes}"
+                      }
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "type": "property",
+                      "config": {
+                        "path": "view.custom.uploadLabel",
+                        "bidirectional": true
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "UP_File"
+                },
+                "type": "ia.input.file-upload",
+                "position": {
+                  "basis": "180px",
+                  "shrink": 0
+                },
+                "props": {
+                  "fileUploadIcon": {
+                    "path": "material/cloud_upload"
+                  },
+                  "supportedFileTypes": [
+                    "png",
+                    "jpg",
+                    "jpeg",
+                    "bmp"
+                  ],
+                  "maxUploads": 50
+                },
+                "events": {
+                  "component": {
+                    "onFileReceived": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tfrom java.util import Base64\n\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {\n\t\t'product_recipe': self.view.custom.recipe,\n\t\t'label': self.view.custom.uploadLabel,\n\t\t'image_base64': Base64.getEncoder().encodeToString(event.file.getBytes()),\n\t\t'filename': event.file.name,\n\t\t'user_name': user,\n\t\t'user_role': self.view.custom.role,\n\t}\n\ttry:\n\t\tresp = system.net.httpClient(timeout=20000).post(self.view.custom.apiGw + '/api/mlops/images', data=payload)\n\t\tself.view.custom.lastMsg = ('Imagen agregada: ' if resp.good else 'Error: ') + (event.file.name if resp.good else resp.text[:200])\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = 'Sin conexión con la API: %s' % e"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Msg"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#A5B4FC",
+                    "fontSize": "11px",
+                    "whiteSpace": "normal"
+                  }
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.custom.lastMsg}"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "meta": {
+              "name": "Dataset_Table_Card"
+            },
+            "type": "ia.container.flex",
+            "position": {
+              "basis": "380px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#0F172A",
+                "border": "1px solid #1E293B",
+                "borderLeft": "4px solid #A78BFA",
+                "borderRadius": "8px",
+                "padding": "8px 10px",
+                "gap": "6px"
+              }
+            },
+            "children": [
+              {
+                "meta": {
+                  "name": "DS_Title"
+                },
+                "type": "ia.display.label",
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Imágenes por etiqueta y split (train / test / holdout = producción)",
+                  "style": {
+                    "color": "#C4B5FD",
+                    "fontSize": "12px",
+                    "fontWeight": "800"
+                  }
+                }
+              },
+              {
+                "meta": {
+                  "name": "Tbl_Dataset"
                 },
                 "type": "ia.display.table",
                 "position": {
@@ -1089,47 +1944,7 @@
                 "props": {
                   "columns": [
                     {
-                      "field": "version",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 60,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Versión",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "role",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 95,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Rol",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "algorithm",
+                      "field": "label",
                       "visible": true,
                       "editable": false,
                       "render": "auto",
@@ -1140,79 +1955,13 @@
                       "width": 120,
                       "strictWidth": false,
                       "header": {
-                        "title": "Algoritmo",
+                        "title": "Etiqueta",
                         "justify": "left",
                         "align": "center",
                         "style": {
                           "classes": ""
                         }
                       }
-                    },
-                    {
-                      "field": "f1",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 60,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "F1",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      },
-                      "number": "value",
-                      "numberFormat": "0.000"
-                    },
-                    {
-                      "field": "defect_recall",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 90,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Recall defectos",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      },
-                      "number": "value",
-                      "numberFormat": "0.000"
-                    },
-                    {
-                      "field": "false_reject",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 85,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Falso rechazo",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      },
-                      "number": "value",
-                      "numberFormat": "0.000"
                     },
                     {
                       "field": "train",
@@ -1223,7 +1972,7 @@
                       "align": "center",
                       "resizable": true,
                       "sortable": true,
-                      "width": 55,
+                      "width": 60,
                       "strictWidth": false,
                       "header": {
                         "title": "Train",
@@ -1243,7 +1992,7 @@
                       "align": "center",
                       "resizable": true,
                       "sortable": true,
-                      "width": 50,
+                      "width": 60,
                       "strictWidth": false,
                       "header": {
                         "title": "Test",
@@ -1255,7 +2004,7 @@
                       }
                     },
                     {
-                      "field": "new_images",
+                      "field": "holdout",
                       "visible": true,
                       "editable": false,
                       "render": "auto",
@@ -1263,10 +2012,10 @@
                       "align": "center",
                       "resizable": true,
                       "sortable": true,
-                      "width": 55,
+                      "width": 70,
                       "strictWidth": false,
                       "header": {
-                        "title": "Nuevas",
+                        "title": "Holdout",
                         "justify": "left",
                         "align": "center",
                         "style": {
@@ -1275,7 +2024,7 @@
                       }
                     },
                     {
-                      "field": "data_version",
+                      "field": "total",
                       "visible": true,
                       "editable": false,
                       "render": "auto",
@@ -1283,90 +2032,10 @@
                       "align": "center",
                       "resizable": true,
                       "sortable": true,
-                      "width": 100,
+                      "width": 60,
                       "strictWidth": false,
                       "header": {
-                        "title": "Dataset",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "dvc_md5",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 90,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "DVC md5",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "mlflow_run",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 80,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Run MLflow",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "reason",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 140,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Motivo",
-                        "justify": "left",
-                        "align": "center",
-                        "style": {
-                          "classes": ""
-                        }
-                      }
-                    },
-                    {
-                      "field": "created_at",
-                      "visible": true,
-                      "editable": false,
-                      "render": "auto",
-                      "justify": "auto",
-                      "align": "center",
-                      "resizable": true,
-                      "sortable": true,
-                      "width": 150,
-                      "strictWidth": false,
-                      "header": {
-                        "title": "Fecha (UTC)",
+                        "title": "Total",
                         "justify": "left",
                         "align": "center",
                         "style": {
@@ -1401,601 +2070,102 @@
                     "binding": {
                       "type": "expr",
                       "config": {
-                        "expression": "now(5000)"
+                        "expression": "now(8000)"
                       },
                       "transforms": [
                         {
                           "type": "script",
-                          "code": "\turl = self.view.custom.apiGw + \"/api/mlops/runs?recipe=\" + self.view.custom.recipe\n\ttry:\n\t\treturn system.util.jsonDecode(system.net.httpGet(url, 3000, 5000))\n\texcept Exception, e:\n\t\treturn []"
+                          "code": "\turl = self.view.custom.apiGw + \"/api/mlops/dataset-rows?recipe=\" + self.view.custom.recipe\n\ttry:\n\t\treturn system.util.jsonDecode(system.net.httpGet(url, 3000, 5000))\n\texcept Exception, e:\n\t\treturn []"
                         }
                       ]
                     }
                   }
                 }
-              }
-            ]
-          },
-          {
-            "meta": {
-              "name": "Tab_Dataset"
-            },
-            "type": "ia.container.flex",
-            "position": {
-              "tabIndex": 1
-            },
-            "props": {
-              "direction": "row",
-              "style": {
-                "gap": "8px",
-                "padding": "8px",
-                "overflow": "auto"
-              }
-            },
-            "children": [
-              {
-                "meta": {
-                  "name": "Label_Frame"
-                },
-                "type": "ia.container.flex",
-                "position": {
-                  "basis": "320px",
-                  "grow": 0,
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "column",
-                  "style": {
-                    "backgroundColor": "#0F172A",
-                    "border": "1px solid #1E293B",
-                    "borderLeft": "4px solid #A78BFA",
-                    "borderRadius": "8px",
-                    "padding": "8px 10px",
-                    "gap": "6px"
-                  }
-                },
-                "children": [
-                  {
-                    "meta": {
-                      "name": "LF_Title"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "1 · Etiquetar la última pieza inspeccionada (HITL)",
-                      "style": {
-                        "color": "#C4B5FD",
-                        "fontSize": "12px",
-                        "fontWeight": "800"
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "LF_Image"
-                    },
-                    "type": "ia.display.image",
-                    "position": {
-                      "basis": "256px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "fit": {
-                        "mode": "contain"
-                      },
-                      "style": {
-                        "backgroundColor": "#000",
-                        "borderRadius": "6px"
-                      }
-                    },
-                    "propConfig": {
-                      "props.source": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "{view.custom.Last_Raw_URL}"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "LF_Info"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "",
-                      "style": {
-                        "color": "#94A3B8",
-                        "fontSize": "11px"
-                      }
-                    },
-                    "propConfig": {
-                      "props.text": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "concat({view.custom.Last_Serial}, ' · edge: ', {view.custom.Last_Defect_Class}, ' (', numberFormat({view.custom.Last_Confidence} * 100, '0'), '%)')"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "LF_Label"
-                    },
-                    "type": "ia.input.dropdown",
-                    "position": {
-                      "basis": "34px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "placeholder": {
-                        "text": "Etiqueta real"
-                      }
-                    },
-                    "propConfig": {
-                      "props.options": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "{view.custom.classes}"
-                          }
-                        }
-                      },
-                      "props.value": {
-                        "binding": {
-                          "type": "property",
-                          "config": {
-                            "path": "view.custom.frameLabel",
-                            "bidirectional": true
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Btn_Label_Frame"
-                    },
-                    "type": "ia.input.button",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "➕ Agregar frame al dataset",
-                      "style": {
-                        "backgroundColor": "#4338CA",
-                        "borderRadius": "6px",
-                        "fontWeight": "700",
-                        "fontSize": "12px"
-                      }
-                    },
-                    "events": {
-                      "component": {
-                        "onActionPerformed": {
-                          "type": "script",
-                          "scope": "G",
-                          "config": {
-                            "script": "\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {'serial_number': self.view.custom.Last_Serial, 'label': self.view.custom.frameLabel}\n\tpayload['user_name'] = user\n\tpayload['user_role'] = self.view.custom.role\n\ttry:\n\t\tresp = system.net.httpClient(timeout=15000).post(self.view.custom.apiGw + \"/api/mlops/label-frame\", data=payload)\n\t\tbody = resp.json if resp.good else {}\n\t\tself.view.custom.lastMsg = (\"OK: \" if resp.good else \"Error %s: \" % resp.statusCode) + (str(body) if resp.good else resp.text)[:240]\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = \"Sin conexión con la API: %s\" % e"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
               },
               {
                 "meta": {
-                  "name": "Upload"
+                  "name": "DS_Sources"
                 },
-                "type": "ia.container.flex",
+                "type": "ia.display.label",
                 "position": {
-                  "basis": "320px",
-                  "grow": 0,
+                  "basis": "auto",
                   "shrink": 0
                 },
                 "props": {
-                  "direction": "column",
+                  "text": "",
                   "style": {
-                    "backgroundColor": "#0F172A",
-                    "border": "1px solid #1E293B",
-                    "borderLeft": "4px solid #A78BFA",
-                    "borderRadius": "8px",
-                    "padding": "8px 10px",
-                    "gap": "6px"
-                  }
-                },
-                "children": [
-                  {
-                    "meta": {
-                      "name": "UP_Title"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "2 · Subir imágenes nuevas con su etiqueta",
-                      "style": {
-                        "color": "#C4B5FD",
-                        "fontSize": "12px",
-                        "fontWeight": "800"
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "UP_Label"
-                    },
-                    "type": "ia.input.dropdown",
-                    "position": {
-                      "basis": "34px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "placeholder": {
-                        "text": "Etiqueta de las imágenes"
-                      }
-                    },
-                    "propConfig": {
-                      "props.options": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "{view.custom.classes}"
-                          }
-                        }
-                      },
-                      "props.value": {
-                        "binding": {
-                          "type": "property",
-                          "config": {
-                            "path": "view.custom.uploadLabel",
-                            "bidirectional": true
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "UP_File"
-                    },
-                    "type": "ia.input.fileupload",
-                    "position": {
-                      "basis": "180px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "fileUploadIcon": {
-                        "path": "material/cloud_upload"
-                      },
-                      "supportedFileTypes": [
-                        "png",
-                        "jpg",
-                        "jpeg",
-                        "bmp"
-                      ],
-                      "maxUploads": 50
-                    },
-                    "events": {
-                      "component": {
-                        "onFileReceived": {
-                          "type": "script",
-                          "scope": "G",
-                          "config": {
-                            "script": "\tfrom java.util import Base64\n\tuser = self.session.props.auth.user.userName or 'ignition'\n\tpayload = {\n\t\t'product_recipe': self.view.custom.recipe,\n\t\t'label': self.view.custom.uploadLabel,\n\t\t'image_base64': Base64.getEncoder().encodeToString(event.file.getBytes()),\n\t\t'filename': event.file.name,\n\t\t'user_name': user,\n\t\t'user_role': self.view.custom.role,\n\t}\n\ttry:\n\t\tresp = system.net.httpClient(timeout=20000).post(self.view.custom.apiGw + '/api/mlops/images', data=payload)\n\t\tself.view.custom.lastMsg = ('Imagen agregada: ' if resp.good else 'Error: ') + (event.file.name if resp.good else resp.text[:200])\n\texcept Exception, e:\n\t\tself.view.custom.lastMsg = 'Sin conexión con la API: %s' % e"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Msg"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "",
-                      "style": {
-                        "color": "#A5B4FC",
-                        "fontSize": "11px",
-                        "whiteSpace": "normal"
-                      }
-                    },
-                    "propConfig": {
-                      "props.text": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "{view.custom.lastMsg}"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "meta": {
-                  "name": "Dataset_Table_Card"
-                },
-                "type": "ia.container.flex",
-                "position": {
-                  "basis": "380px",
-                  "grow": 1,
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "column",
-                  "style": {
-                    "backgroundColor": "#0F172A",
-                    "border": "1px solid #1E293B",
-                    "borderLeft": "4px solid #A78BFA",
-                    "borderRadius": "8px",
-                    "padding": "8px 10px",
-                    "gap": "6px"
-                  }
-                },
-                "children": [
-                  {
-                    "meta": {
-                      "name": "DS_Title"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "Imágenes por etiqueta y split (train / test / holdout = producción)",
-                      "style": {
-                        "color": "#C4B5FD",
-                        "fontSize": "12px",
-                        "fontWeight": "800"
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "Tbl_Dataset"
-                    },
-                    "type": "ia.display.table",
-                    "position": {
-                      "basis": "260px",
-                      "grow": 1,
-                      "shrink": 0
-                    },
-                    "props": {
-                      "columns": [
-                        {
-                          "field": "label",
-                          "visible": true,
-                          "editable": false,
-                          "render": "auto",
-                          "justify": "auto",
-                          "align": "center",
-                          "resizable": true,
-                          "sortable": true,
-                          "width": 120,
-                          "strictWidth": false,
-                          "header": {
-                            "title": "Etiqueta",
-                            "justify": "left",
-                            "align": "center",
-                            "style": {
-                              "classes": ""
-                            }
-                          }
-                        },
-                        {
-                          "field": "train",
-                          "visible": true,
-                          "editable": false,
-                          "render": "auto",
-                          "justify": "auto",
-                          "align": "center",
-                          "resizable": true,
-                          "sortable": true,
-                          "width": 60,
-                          "strictWidth": false,
-                          "header": {
-                            "title": "Train",
-                            "justify": "left",
-                            "align": "center",
-                            "style": {
-                              "classes": ""
-                            }
-                          }
-                        },
-                        {
-                          "field": "test",
-                          "visible": true,
-                          "editable": false,
-                          "render": "auto",
-                          "justify": "auto",
-                          "align": "center",
-                          "resizable": true,
-                          "sortable": true,
-                          "width": 60,
-                          "strictWidth": false,
-                          "header": {
-                            "title": "Test",
-                            "justify": "left",
-                            "align": "center",
-                            "style": {
-                              "classes": ""
-                            }
-                          }
-                        },
-                        {
-                          "field": "holdout",
-                          "visible": true,
-                          "editable": false,
-                          "render": "auto",
-                          "justify": "auto",
-                          "align": "center",
-                          "resizable": true,
-                          "sortable": true,
-                          "width": 70,
-                          "strictWidth": false,
-                          "header": {
-                            "title": "Holdout",
-                            "justify": "left",
-                            "align": "center",
-                            "style": {
-                              "classes": ""
-                            }
-                          }
-                        },
-                        {
-                          "field": "total",
-                          "visible": true,
-                          "editable": false,
-                          "render": "auto",
-                          "justify": "auto",
-                          "align": "center",
-                          "resizable": true,
-                          "sortable": true,
-                          "width": 60,
-                          "strictWidth": false,
-                          "header": {
-                            "title": "Total",
-                            "justify": "left",
-                            "align": "center",
-                            "style": {
-                              "classes": ""
-                            }
-                          }
-                        }
-                      ],
-                      "pager": {
-                        "bottom": false,
-                        "top": false
-                      },
-                      "rows": {
-                        "striped": {
-                          "enabled": true,
-                          "color": "#0B1220"
-                        }
-                      },
-                      "style": {
-                        "backgroundColor": "#0F172A",
-                        "color": "#E2E8F0",
-                        "fontSize": "11px"
-                      },
-                      "headerStyle": {
-                        "backgroundColor": "#111827",
-                        "color": "#93C5FD",
-                        "fontSize": "11px"
-                      }
-                    },
-                    "propConfig": {
-                      "props.data": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "now(8000)"
-                          },
-                          "transforms": [
-                            {
-                              "type": "script",
-                              "code": "\turl = self.view.custom.apiGw + \"/api/mlops/dataset-rows?recipe=\" + self.view.custom.recipe\n\ttry:\n\t\treturn system.util.jsonDecode(system.net.httpGet(url, 3000, 5000))\n\texcept Exception, e:\n\t\treturn []"
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "meta": {
-                      "name": "DS_Sources"
-                    },
-                    "type": "ia.display.label",
-                    "position": {
-                      "basis": "auto",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "",
-                      "style": {
-                        "color": "#94A3B8",
-                        "fontSize": "11px",
-                        "whiteSpace": "normal"
-                      }
-                    },
-                    "propConfig": {
-                      "props.text": {
-                        "binding": {
-                          "type": "expr",
-                          "config": {
-                            "expression": "concat('Versión del dataset: ', {view.custom.Dataset_Version}, ' · versionado con DVC en MinIO (s3://dvc-store)')"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "meta": {
-              "name": "Tab_MLflow"
-            },
-            "type": "ia.container.flex",
-            "position": {
-              "tabIndex": 2
-            },
-            "props": {
-              "direction": "column",
-              "style": {
-                "padding": "4px"
-              }
-            },
-            "children": [
-              {
-                "meta": {
-                  "name": "MLflow_Frame"
-                },
-                "type": "ia.display.iframe",
-                "position": {
-                  "grow": 1,
-                  "basis": "700px"
-                },
-                "props": {
-                  "style": {
-                    "backgroundColor": "#FFFFFF",
-                    "borderRadius": "6px"
+                    "color": "#94A3B8",
+                    "fontSize": "11px",
+                    "whiteSpace": "normal"
                   }
                 },
                 "propConfig": {
-                  "props.src": {
+                  "props.text": {
                     "binding": {
                       "type": "expr",
                       "config": {
-                        "expression": "{view.custom.mlflowUrl}"
+                        "expression": "concat('Versión del dataset: ', {view.custom.Dataset_Version}, ' · versionado con DVC en MinIO (s3://dvc-store)')"
                       }
                     }
                   }
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "meta": {
+          "name": "Tab_MLflow"
+        },
+        "type": "ia.container.flex",
+        "position": {
+          "basis": "750px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "padding": "4px"
+          }
+        },
+        "propConfig": {
+          "props.style.display": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({view.custom.selectedTab} == 2, 'flex', 'none')"
+              }
+            }
+          }
+        },
+        "children": [
+          {
+            "meta": {
+              "name": "MLflow_Frame"
+            },
+            "type": "ia.display.iframe",
+            "position": {
+              "grow": 1,
+              "basis": "700px"
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": "6px"
+              }
+            },
+            "propConfig": {
+              "props.src": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "{view.custom.mlflowUrl}"
+                  }
+                }
+              }
+            }
           }
         ]
       }

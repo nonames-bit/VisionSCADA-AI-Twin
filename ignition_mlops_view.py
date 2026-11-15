@@ -82,6 +82,36 @@ def _kpi(name: str, title: str, expression: str, accent: str, color_expr: str = 
     ], basis="170px", grow=1, accent=accent)
 
 
+def _tab_button(name: str, text: str, tab_idx: int) -> Dict[str, Any]:
+    return {
+        "meta": {"name": name},
+        "type": "ia.input.button",
+        "position": {"basis": "220px", "shrink": 0},
+        "props": {
+            "text": text,
+            "style": {
+                "borderRadius": "8px",
+                "fontWeight": "700",
+                "fontSize": "13px",
+                "cursor": "pointer",
+                "border": "1px solid #334155",
+            },
+        },
+        "propConfig": {
+            "props.style.backgroundColor": _expr(f"if({{{{view.custom.selectedTab}}}} == {tab_idx}, '#4338CA', '#1E293B')"),
+            "props.style.color": _expr(f"if({{{{view.custom.selectedTab}}}} == {tab_idx}, '#FFFFFF', '#94A3B8')"),
+        },
+        "events": {
+            "component": {
+                "onActionPerformed": {
+                    "type": "script",
+                    "scope": "G",
+                    "config": {"script": f"\tself.view.custom.selectedTab = {tab_idx}"},
+                }
+            }
+        },
+    }
+
 def _button(name: str, text: str, script: str, color: str = "#4338CA", basis: str = "auto") -> Dict[str, Any]:
     return {
         "meta": {"name": name},
@@ -148,6 +178,7 @@ def build_mlops_view() -> Dict[str, Any]:
         "mlflowUrl": "http://localhost:5000",
         "role": "ML_Engineer",
         "recipe": "CAST_100",
+        "selectedTab": 0,
         "frameLabel": "OK",
         "uploadLabel": "OK",
         "lastMsg": "",
@@ -204,8 +235,9 @@ except Exception, e:
     tab_train = {
         "meta": {"name": "Tab_Entrenamiento"},
         "type": "ia.container.flex",
-        "position": {"tabIndex": 0},
-        "props": {"direction": "column", "style": {"gap": "8px", "padding": "8px", "overflow": "auto"}},
+        "position": {"basis": "750px", "grow": 1, "shrink": 1},
+        "props": {"direction": "column", "style": {"gap": "8px", "padding": "4px", "overflow": "auto"}},
+        "propConfig": {"props.style.display": _expr("if({view.custom.selectedTab} == 0, 'flex', 'none')")},
         "children": [
             {
                 "meta": {"name": "Charts"},
@@ -246,8 +278,9 @@ except Exception, e:
     tab_data = {
         "meta": {"name": "Tab_Dataset"},
         "type": "ia.container.flex",
-        "position": {"tabIndex": 1},
-        "props": {"direction": "row", "style": {"gap": "8px", "padding": "8px", "overflow": "auto"}},
+        "position": {"basis": "750px", "grow": 1, "shrink": 1},
+        "props": {"direction": "row", "style": {"gap": "8px", "padding": "4px", "overflow": "auto"}},
+        "propConfig": {"props.style.display": _expr("if({view.custom.selectedTab} == 1, 'flex', 'none')")},
         "children": [
             _card("Label_Frame", [
                 _label("LF_Title", "1 · Etiquetar la última pieza inspeccionada (HITL)", {"fontWeight": "800", "color": "#C4B5FD"}),
@@ -287,7 +320,7 @@ except Exception, e:
                 },
                 {
                     "meta": {"name": "UP_File"},
-                    "type": "ia.input.fileupload",
+                    "type": "ia.input.file-upload",
                     "position": {"basis": "180px", "shrink": 0},
                     "props": {"fileUploadIcon": {"path": "material/cloud_upload"}, "supportedFileTypes": ["png", "jpg", "jpeg", "bmp"], "maxUploads": 50},
                     "events": {"component": {"onFileReceived": {"type": "script", "scope": "G", "config": {"script": _script("""
@@ -328,8 +361,9 @@ except Exception, e:
     tab_mlflow = {
         "meta": {"name": "Tab_MLflow"},
         "type": "ia.container.flex",
-        "position": {"tabIndex": 2},
+        "position": {"basis": "750px", "grow": 1, "shrink": 1},
         "props": {"direction": "column", "style": {"padding": "4px"}},
+        "propConfig": {"props.style.display": _expr("if({view.custom.selectedTab} == 2, 'flex', 'none')")},
         "children": [{
             "meta": {"name": "MLflow_Frame"},
             "type": "ia.display.iframe",
@@ -337,6 +371,18 @@ except Exception, e:
             "props": {"style": {"backgroundColor": "#FFFFFF", "borderRadius": "6px"}},
             "propConfig": {"props.src": _expr("{view.custom.mlflowUrl}")},
         }],
+    }
+
+    tab_bar = {
+        "meta": {"name": "Tab_Bar"},
+        "type": "ia.container.flex",
+        "position": {"basis": "42px", "shrink": 0},
+        "props": {"direction": "row", "style": {"gap": "10px", "alignItems": "center"}},
+        "children": [
+            _tab_button("TabBtn_Train", "📈 Entrenamiento y versiones", 0),
+            _tab_button("TabBtn_Dataset", "🖼️ Dataset y etiquetado", 1),
+            _tab_button("TabBtn_MLflow", "🧪 MLflow UI", 2),
+        ],
     }
 
     return {
@@ -358,18 +404,10 @@ except Exception, e:
                         "concat('Receta activa ', {view.custom.recipe}, ' · Split por hash SHA-256 70/15/15 (sin fuga train/test) · Producción = holdout nunca visto · Nube: ', {view.custom.Cloud_Mode})")}),
                 ], basis="56px", accent="#A78BFA"),
                 kpis,
-                {
-                    "meta": {"name": "Tabs"},
-                    "type": "ia.container.tab",
-                    "position": {"basis": "800px", "grow": 1},
-                    "props": {
-                        "tabs": ["📈 Entrenamiento y versiones", "🖼️ Dataset y etiquetado", "🧪 MLflow"],
-                        "currentTabIndex": 0,
-                        "menuStyle": {"backgroundColor": CARD, "color": "#E2E8F0"},
-                        "tabStyle": {"active": {"color": "#C4B5FD", "fontWeight": "700"}, "inactive": {"color": "#94A3B8"}},
-                    },
-                    "children": [tab_train, tab_data, tab_mlflow],
-                },
+                tab_bar,
+                tab_train,
+                tab_data,
+                tab_mlflow,
             ],
         },
     }

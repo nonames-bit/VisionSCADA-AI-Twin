@@ -4,12 +4,12 @@
       "title": "VisionSCADA AI Twin - Celda AOI & MLOps",
       "viewPath": "Celda_Vision_AOI_MLOps"
     },
-    "/vision-aoi": {
-      "viewPath": "Celda_Vision_AOI_MLOps"
-    },
     "/mlops": {
       "title": "VisionSCADA AI Twin - MLOps",
       "viewPath": "MLOps_Entrenamiento"
+    },
+    "/vision-aoi": {
+      "viewPath": "Celda_Vision_AOI_MLOps"
     }
   },
   "sharedDocks": {
